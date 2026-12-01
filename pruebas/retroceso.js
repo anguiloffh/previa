@@ -11,6 +11,7 @@ const last=()=>[...d.querySelectorAll('#stage .layer')].pop();
 const sig=()=>{const L=last();return L.className+'|'+L.querySelector('.txt').textContent+'|'+(L.querySelector('.reader')||{}).textContent;};
 // do choice k on current card; returns whether advanced
 function act(k){const L=last();
+  const pcv=L.querySelector('.passcover button');if(pcv)c(pcv);
   const nb=[...L.querySelectorAll('.act button')].find(b=>b.textContent==='Siguiente');if(nb){c(nb);return;}
   const sb=L.querySelector('.secret-box');if(sb){sb.dispatchEvent(new w.Event('pointerdown'));c([...L.querySelectorAll('.act button')].pop());return;}
   const ch=[...L.querySelectorAll('.act button[aria-pressed], .vchips button')];

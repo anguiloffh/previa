@@ -26,6 +26,7 @@ function run(mode,cfgMod,players,free,mine){
   while(steps<2000 && !$('#v-game').hidden){
     steps++;
     const layer=[...d.querySelectorAll('#stage .layer')].pop();
+    const pcv=layer.querySelector('.passcover button');if(pcv){click(pcv);if(layer.querySelector('.passcover'))errs.push('la pantalla de pase no se cierra');}
     const t=layer.className.split(' ').find(c=>c.startsWith('t-'));seen[t]=(seen[t]||0)+1;
     if(w.eval('G.cfg.phone')!=='centro' && !layer.querySelector('.reader')) errs.push('no reader');
     if(/\{[a-z]+\d?\}/.test(layer.textContent)) errs.push('token left: '+layer.textContent.slice(0,120));

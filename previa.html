@@ -202,6 +202,39 @@ details.more[open] summary::after{content:"−"}
 .vchips button{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:700;padding:6px 14px 6px 6px;border-radius:999px;border:none;background:var(--cream);color:var(--ink)}
 .vchips .mini{width:30px;height:30px}
 .vchips .mini .ic{width:20px;height:20px}
+.vchips.many{gap:6px}
+.vchips.many button{min-height:40px;font-size:14px;padding:4px 12px 4px 4px}
+.vchips.many .mini{width:28px;height:28px}
+/* Pantalla de pase: tapa la carta hasta que la persona indicada tenga el teléfono */
+.passcover{position:absolute;inset:0;z-index:4;background:var(--cbg);color:var(--cfg);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 76px) 24px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.pcin{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;max-width:420px;width:100%}
+.pcin > .ic{width:64px;height:64px;margin-bottom:6px}
+.pcin p{margin:0;font-size:20px;font-weight:800}
+.pcin .pav{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--avbg);box-shadow:0 0 0 4px var(--cream);margin:14px 0 6px}
+.pcin .pav .ic{width:64px;height:64px}
+.pcin strong{font-family:var(--disp);font-weight:400;font-size:clamp(34px,10vw,52px);line-height:1.1;overflow-wrap:anywhere}
+.pcin .btn{margin-top:28px;width:100%;max-width:340px}
+/* La carta se achica en pasos si no cabe (fitLayer): nunca hace falta desplazar la pantalla */
+.layer.fit1 .card{padding:20px 20px 22px}
+.layer.fit1 .kind{margin-bottom:12px}
+.layer.fit1 .txt{font-size:clamp(20px,5.6vw,28px)}
+.layer.fit1 .txt.long{font-size:clamp(18px,4.8vw,23px)}
+.layer.fit1 .sub,.layer.fit1 .vlabel,.layer.fit1 .act{margin-top:12px}
+.layer.fit1 .reader{margin-bottom:10px}
+.layer.fit2 .txt{font-size:clamp(18px,5vw,24px)}
+.layer.fit2 .txt.long{font-size:clamp(16px,4.4vw,20px)}
+.layer.fit2 .sub{font-size:14px}
+.layer.fit2 .vchips button{min-height:38px;font-size:14px;padding:3px 11px 3px 3px}
+.layer.fit2 .vchips .mini{width:26px;height:26px}
+.layer.fit2 .btn{min-height:46px;padding:11px}
+.layer.fit3 .txt,.layer.fit3 .txt.long{font-size:16px}
+.layer.fit3 .reader{display:none}
+.layer.fit3 .vchips button{min-height:34px;font-size:13px}
+.layer.fit3 .card{padding:16px 16px 18px}
+.layer.fit3{padding-top:calc(env(safe-area-inset-top,0px) + 66px)}
+.layer.fit3 .vchips{gap:5px;margin-top:8px}
+.layer.fit3 .vlabel{font-size:13px;margin-top:8px}
+.layer.fit3 .confirm-row{margin-top:8px}
 .secret-box{margin-top:16px;min-height:130px;border:3px dashed currentColor;border-radius:24px;padding:18px;font-size:19px;font-weight:700;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .secret-box.on{border-style:solid;border-color:var(--cream);background:var(--cream);color:var(--ink)}
 .rul{margin-top:16px;border-radius:24px;background:var(--cream);color:var(--ink);padding:18px;font-family:var(--disp);font-size:clamp(17px,4.8vw,23px);line-height:1.3;text-align:center;min-height:96px;display:grid;place-items:center}
@@ -341,7 +374,8 @@ details.more[open] summary::after{content:"−"}
 .mine-demo p{margin:0;font-size:19px;font-weight:800;line-height:1.3}
 .mine-demo small{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
 .mine-demo mark,.edprev mark{background:var(--must);color:inherit;padding:0 5px;border-radius:6px}
-textarea.edtx{width:100%;min-height:96px;font:inherit;font-size:17px;font-weight:500;line-height:1.4;padding:12px 16px;border-radius:16px;border:2px solid transparent;background:var(--cream);color:var(--ink);resize:none}
+.edcnt{margin:4px 4px 0;text-align:right;font-size:13px;font-weight:600;opacity:.6}
+textarea.edtx{resize:none;overflow:hidden;width:100%;min-height:96px;font:inherit;font-size:17px;font-weight:500;line-height:1.4;padding:12px 16px;border-radius:16px;border:2px solid transparent;background:var(--cream);color:var(--ink);resize:none}
 textarea.edtx:focus{outline:none;border-color:var(--ink)}
 .edins{display:flex;gap:8px;margin-top:8px}
 .edins button{flex:1;min-height:40px;border:none;border-radius:999px;background:var(--ink);color:var(--butter);font-size:14px;font-weight:800}
@@ -552,8 +586,8 @@ A('reto',1,"{p}, sal a la puerta y grita «¡viva la previa!». Si no te atreves
 A('reto',1,"{p}, pídele a un vecino o a alguien que pase por fuera que diga «salud». Si no lo consigues, {x3}.",{m:2});
 A('reto',2,"{p}, muestra la última foto de tu galería. Si te niegas, {x3}.");
 A('reto',2,"{p}, lee en voz alta el último mensaje que mandaste. Si te niegas, {x3}.");
-A('reto',2,"{p}, llama a tu último contacto reciente y cántale cumpleaños feliz. Si no, {x4}.");
-A('reto',2,"{p}, {p2} elige un emoji y se lo mandas sin contexto a la última persona con la que hablaste. Si no, {x3}.");
+A('reto',2,"{p}, llama a la última persona que te llamó y cántale cumpleaños feliz. Si no, {x4}.");
+A('reto',2,"{p}: {p2} elige un emoji y tú se lo mandas sin contexto a la última persona con la que hablaste. Si no, {x3}.");
 A('reto',2,"{p}, muéstrale a la mesa tus últimas 3 búsquedas en internet. Si te niegas, {x4}.");
 A('reto',2,"{p}, imita tu cara al despertar con resaca. La mesa califica del 1 al 10: menos de 6, {x2}.");
 A('reto',2,"{p}, haz tu mejor paso de baile de matrimonio. Si la mesa no lo aprueba, {x3}.",{m:1});
@@ -571,7 +605,7 @@ A('reto',4,"{p}, cambia tu foto de perfil por la que elija la mesa hasta mañana
 
 /* ---------- VERDADES ---------- */
 [[1,"¿cuál fue tu peor cita?",2],[1,"¿cuál es tu crush famoso?",1],[1,"¿qué es lo primero que miras en alguien?",2],
- [1,"¿a quién de esta mesa le confiarías un secreto y a quién nunca?",3],[1,"¿cuál es tu tipo? Descríbelo.",2],
+ [1,"¿a quién de esta mesa le confiarías un secreto y a quién nunca?",3],[1,"¿cuál es tu tipo de persona?",2],
  [1,"¿cuál es tu miedo más ridículo?",2],[1,"¿qué app te da vergüenza tener instalada?",2],
  [1,"¿a quién de la mesa te llevarías a una isla desierta y a quién no?",3],[1,"¿cuál es la mentira que más repites?",2],
  [2,"¿cuál es la mentira más grande que le dijiste a una pareja?",3],[2,"¿qué es lo más loco que has hecho por alguien que te gustaba?",3],
@@ -589,17 +623,17 @@ A('reto',4,"{p}, cambia tu foto de perfil por la que elija la mesa hasta mañana
 ].forEach(([l,q,k])=>A('verdad',l,"{p}, "+q+" Responde o {x"+k+"}."));
 
 /* ---------- YO NUNCA ---------- */
-[[1,"he mentido para salir con mis amigos."],[1,"me he quedado dormido en una fiesta."],[1,"he terminado con alguien por mensaje."],
- [1,"he fingido estar enfermo por una resaca."],[1,"he ghosteado a alguien."],[1,"he tenido una cita por una app."],
- [1,"he usado la cuenta de streaming de un ex."],[1,"he llorado con una película animada."],[1,"he stalkeado a un ex en los últimos 7 días."],
+[[1,"he mentido para salir con mis amigos."],[1,"me he dormido en una fiesta."],[1,"he terminado con alguien por mensaje."],
+ [1,"he faltado al trabajo o a clases por una resaca."],[1,"he ghosteado a alguien."],[1,"he tenido una cita por una app."],
+ [1,"he usado la cuenta de streaming de mi ex."],[1,"he llorado con una película animada."],[1,"he stalkeado a mi ex en los últimos 7 días."],
  [1,"he comido algo que se cayó al suelo."],[1,"me he hecho pasar por otra persona por teléfono."],
- [2,"he besado a alguien que conocí esa misma noche."],[2,"he vuelto con un ex."],[2,"me he despertado sin saber dónde estaba."],
+ [2,"he besado a alguien que conocí esa misma noche."],[2,"he vuelto con mi ex."],[2,"me he despertado sin saber dónde estaba."],
  [2,"he tenido algo con alguien del trabajo."],[2,"he mandado un mensaje con tragos del que me arrepentí."],
  [2,"me he colado en una fiesta sin invitación."],[2,"he mentido sobre mi edad."],[2,"he besado a alguien de esta mesa."],
  [3,"lo he hecho en un auto."],[3,"lo he hecho en un lugar público."],[3,"he mandado una foto de la que me arrepentí."],
- [3,"he estado con dos personas en la misma semana."],[3,"me han pillado en pleno acto."],[3,"he tenido algo con el ex de un amigo."],
+ [3,"he estado con dos personas en la misma semana."],[3,"me han pillado en pleno acto."],[3,"he tenido algo con la expareja de alguien de mi grupo."],
  [4,"he tenido un trío."],[4,"lo he hecho con alguien sin saber su nombre."],[4,"he grabado algo íntimo."],[4,"he usado esposas."]
-].forEach(([l,t])=>A('yonunca',l,"Yo nunca "+t));
+].forEach(([l,t])=>A('yonunca',l,"Yo nunca nunca "+t));
 
 /* ---------- PARA TODOS ---------- */
 A('todos',1,"Brindis general: todos {x1}.");
@@ -609,18 +643,18 @@ A('todos',1,"Quien sea el último en tocarse la nariz: {x3}.");
 A('todos',1,"Quienes tengan menos de 30% de batería: {x2}.");
 A('todos',1,"Quienes tengan pareja: {x1}.");
 A('todos',1,"Silencio total hasta la próxima carta. Quien hable primero: {x3}.");
-A('todos',1,"Quien tenga el vaso más vacío: {x1}. Sí, igual.");
+A('todos',1,"Quien tenga el vaso más vacío elige quién toma {x1}.");
 A('todos',1,"Quienes estén usando algo negro: {x1}.");
-A('todos',1,"La persona más joven de la mesa elige a alguien: {x2}.");
-A('todos',1,"Quienes tengan hermanos: {x1}.");
+A('todos',1,"La persona más joven de la mesa elige a alguien que tome {x2}.");
+A('todos',1,"Quienes tengan hermanos: {x1} por cada hermano o hermana.");
 A('todos',1,"Todos de pie. Quien se pare al último: {x2}.",{m:1});
 A('todos',1,"Todos se cambian un puesto a la derecha. Quien se siente al último: {x2}.",{m:1});
 A('todos',1,"Impuesto al líder: {lead}, {x2} por ir ganando.",{so:1});
 A('todos',1,"Rescate: {last} elige a alguien. Esa persona: {x2}.",{so:1});
-A('todos',2,"Cascada: empieza {p}. Nadie puede dejar de tomar hasta que pare quien está a su derecha.");
-A('todos',2,"Quienes stalkearon a un ex este mes: {x3}.");
+A('todos',2,"Cascada: empieza {p} y siguen por la derecha. Nadie puede parar hasta que pare quien empezó antes.");
+A('todos',2,"Quienes ya revisaron hoy quién vio su historia: {x2}.");
 A('todos',2,"Quienes alguna vez vomitaron por tomar: {x2}.",{alc:1});
-A('todos',2,"Quienes todavía tienen fotos con un ex en el celular: {x3}.");
+A('todos',2,"Quienes todavía tienen fotos con su ex en el celular: {x3}.");
 A('todos',2,"Quienes tengan una app de citas instalada: {x2}.");
 A('todos',3,"Quienes tienen un crush en esta mesa: {x3}, en silencio y sin mirar a nadie.");
 A('todos',3,"Quienes tuvieron algo con alguien este mes: {x2}. Quienes no: {x2} también, por la pena.");
@@ -633,7 +667,7 @@ A('agua',2,"Pausa de hidratación: todos toman agua antes de la próxima carta."
  [1,"olvide el cumpleaños de su pareja"],[1,"llegue tarde a su propio matrimonio"],[1,"sobreviva a un apocalipsis zombi"],
  [2,"le escriba a su ex esta noche"],[2,"mienta sobre su vida amorosa"],[2,"tenga el historial amoroso más turbio"],
  [2,"tenga una cuenta secreta en redes"],[2,"termine la noche con alguien que acaba de conocer"],
- [3,"tenga el historial de búsqueda más turbio"],[3,"lo haya hecho en un lugar público"],[3,"tenga más ex por metro cuadrado"]
+ [3,"tenga el historial de búsqueda más turbio"],[3,"lo haya hecho en un lugar público"],[3,"tenga más ex que amigos"]
 ].forEach(([l,t])=>A('voto',l,"¿Quién es más probable que "+t+"?"));
 A('voto',4,"¿Quién es más probable que desaparezca esta noche y no conteste el teléfono?",{sub:"A la cuenta de tres, todos apuntan. Quien tenga más votos: {x5}."});
 A('voto',4,"¿Quién es más probable que tenga un video que no debería existir?",{sub:"A la cuenta de tres, todos apuntan. Quien tenga más votos: {x5}."});
@@ -644,9 +678,9 @@ A('duelo',1,"{p} contra {p2}: duelo de miradas. Pierde quien se ría o desvíe l
 A('duelo',1,"{p} contra {p2}: por turnos, digan países que empiecen con C. Pierde quien se quede en blanco.",{pen:2});
 A('duelo',1,"{p} contra {p2}: guerra de pulgares.",{pen:2});
 A('duelo',1,"{p} contra {p2}: cada uno cuenta un chiste. La mesa elige al ganador.",{pen:2});
-A('duelo',1,"{p} contra {p2}: por turnos, marcas de autos. Pierde quien repita o se quede en blanco.",{pen:2});
+A('duelo',1,"{p} contra {p2}: por turnos, digan marcas de autos. Pierde quien repita o se quede en blanco.",{pen:2});
 A('duelo',1,"{p} contra {p2}: imiten a {p3}. La mesa elige la mejor imitación.",{pen:2});
-A('duelo',1,"{p} contra {p2}: aguantar en sentadilla contra la pared. Pierde quien se pare primero.",{pen:3,m:1});
+A('duelo',1,"{p} contra {p2}: aguanten en sentadilla con la espalda en la pared. Pierde quien se pare primero.",{pen:3,m:1});
 A('duelo',1,"{p} contra {p2}: flexiones en 20 segundos. Gana quien haga más.",{pen:3,m:1});
 A('duelo',2,"{p} contra {p2}: quien tenga más mensajes sin leer, pierde.",{pen:2});
 A('duelo',2,"{p} contra {p2}: muestren la foto más vergonzosa de su galería. La mesa elige a quien gana.",{pen:3});
@@ -663,7 +697,7 @@ A('juego',1,"Voy al mercado: {p} dice «fui al mercado y compré…» y cada uno
 A('juego',1,"Cara de póker: {p} cuenta algo triste con cara seria. Quien se ría primero: {x2}.");
 A('juego',1,"Número secreto: {p} piensa un número del 1 al 20. {p2} y {p3} intentan adivinarlo. Quien quede más lejos: {x3}.");
 A('juego',1,"Mímica: {p} actúa una película sin hablar. Quien la adivine {r2}.");
-A('juego',1,"Estatuas: {p} pone música 20 segundos y la detiene cuando quiera. Quien se mueva después: {x2}.",{m:1});
+A('juego',1,"Estatuas: {p} pone música y todos bailan. Cuando {p} la pare, quien se mueva: {x2}.",{m:1});
 A('juego',2,"Dos verdades y una mentira: {p} cuenta tres cosas sobre su vida. Quienes no adivinen la mentira: {x2}.");
 A('juego',2,"Palabras prohibidas: {p} elige una palabra común. Quien la diga antes de la próxima carta: {x3}.");
 
@@ -674,7 +708,7 @@ A('regla',1,"Todos toman con la mano izquierda. Quien use la derecha: {x1}.",{du
 A('regla',1,"{p} y {p2} son compañeros: cuando uno toma, el otro también.",{dur:12,label:"{p} y {p2} unidos",end:"{p} y {p2} ya no tienen que tomar juntos."});
 A('regla',1,"{p} es la realeza. Quien le hable sin decirle «majestad»: {x1}.",{dur:8,label:"Majestad {p}",end:"{p} vuelve a ser plebe."});
 A('regla',1,"Todos terminan cada frase con «mi amor». Quien se olvide: {x1}.",{dur:6,label:"Decir «mi amor»",end:"Ya no hay que decir «mi amor»."});
-A('regla',1,"{p} manda en el pulgar: cuando lo ponga en la mesa, todos lo imitan. Quien sea último: {x2}.",{dur:15,label:"Pulgar de {p}",end:"{p} ya no manda en el pulgar."});
+A('regla',1,"{p} manda en el pulgar: cuando lo ponga en la mesa, todos lo imitan. Quien lo ponga al último: {x2}.",{dur:12,label:"Pulgar de {p}",end:"{p} ya no manda en el pulgar."});
 A('regla',1,"Prohibido decir «sí» y «no». Quien los diga: {x1}.",{dur:6,label:"Sin sí ni no",end:"Ya se puede decir «sí» y «no»."});
 A('regla',1,"{p} solo puede hablar cantando. Cada vez que hable normal: {x1}.",{dur:5,label:"{p} canta",end:"{p} ya puede dejar de cantar."});
 A('regla',1,"Quien vaya al baño, al volver hace 5 sentadillas.",{dur:10,m:1,label:"Sentadillas del baño",end:"Ya se puede ir al baño sin sentadillas."});
@@ -685,21 +719,19 @@ A('regla',2,"{p} pregunta y nadie puede responderle. Quien le responda: {x1}.",{
 A('mision',1,"{p}: haz reír a {p2} 3 veces.",{dur:8});
 A('mision',1,"{p}: mete la palabra «ornitorrinco» en 3 conversaciones.",{dur:8});
 A('mision',1,"{p}: no te rías de nada.",{dur:6});
-A('mision',1,"{p}: consigue que {p2} diga «previa» sin pedírselo directamente.",{dur:8});
 A('mision',1,"{p}: contesta todo con otra pregunta.",{dur:5});
-A('mision',1,"{p}: consigue un cumplido de 3 personas distintas sin pedirlo.",{dur:8});
 A('mision',1,"{p}: habla de ti en tercera persona.",{dur:6});
-A('mision',1,"{p} y {p2}: logren que {p3} diga «te quiero» sin que se dé cuenta del plan.",{dur:10,pair:1});
 A('mision',1,"{p}: cada vez que alguien diga tu nombre, te paras y haces una reverencia.",{dur:6,m:1});
 A('mision',1,"{p}: consigue que alguien que no está jugando te diga «salud».",{dur:10,m:2});
 A('mision',2,"{p}: convence a {p2} de que te cuente un secreto.",{dur:10});
-A('mision',3,"{p}: logra que {p2} te dé la razón 3 veces seguidas.",{dur:8});
 
 /* ---------- MISIONES SECRETAS ---------- */
 [["Consigue que {p2} diga tu nombre 3 veces."],["Cada vez que {p2} tome, tú también, sin que nadie lo note."],
  ["Usa la palabra «jamón» 3 veces sin que nadie sospeche."],["Consigue que alguien te pase su celular."],
  ["Haz que {p2} te dé la razón en algo absurdo."],["Haz que {p2} cante algo, aunque sea un pedacito."],
- ["Logra que dos personas choquen sus vasos sin pedirlo directamente."],["Logra que {p2} se pare de su puesto.",{m:1}]
+ ["Logra que dos personas choquen sus vasos sin pedirlo directamente."],["Logra que {p2} se pare de su puesto.",{m:1}],
+ ["Consigue que {p2} diga «previa» sin pedírselo directamente."],["Consigue un cumplido de 3 personas distintas sin pedirlo."],
+ ["Logra que {p2} te diga «te quiero» sin que se dé cuenta."],["Logra que {p2} te dé la razón 3 veces seguidas."]
 ].forEach(([h,o])=>A('secreta',1,"{p} tiene una misión secreta. Los demás, miren para otro lado.",Object.assign({h,dur:8},o||{})));
 
 /* ---------- PARA DESPUÉS ---------- */
@@ -713,11 +745,11 @@ A('mision',3,"{p}: logra que {p2} te dé la razón 3 veces seguidas.",{dur:8});
 ].forEach(([l,t,o])=>A('despues',l,t,o||{}));
 
 /* ---------- CASTIGOS ---------- */
-A('castigo',2,"{p}: {x5}, o cuenta con detalles tu peor borrachera.",{alc:1});
-A('castigo',2,"{p}: {x5}, o canta a todo pulmón el coro que elija la mesa.");
-A('castigo',3,"{p}: {x5}, o deja que {p2} te cambie la foto de perfil por una hora.");
+A('castigo',2,"{p}: cuenta con detalles tu peor borrachera. Si no, {x5}.",{alc:1});
+A('castigo',2,"{p}: canta a todo pulmón el coro que elija la mesa. Si no, {x5}.");
+A('castigo',3,"{p}: deja que {p2} te cambie la foto de perfil por una hora. Si no, {x5}.");
 A('castigo',3,"El azar eligió a {p}: {x5}. Solo un comodín te salva.");
-A('castigo',3,"{p}: {x5}, o la mesa revisa tu galería durante 10 segundos.");
+A('castigo',3,"{p}: deja que la mesa revise tu galería durante 10 segundos. Si no, {x5}.");
 
 /* ---------- PREMIOS ---------- */
 A('bonus',1,"Premio para {p}: {r3}.",{so:1});
@@ -729,10 +761,10 @@ PK='prota';
 A('juego',1,"Trivia de {pr}: por turnos, cada uno dice un dato sobre {pr}. Quien repita o no sepa: {x2}. {pr} decide si es verdad.");
 A('todos',1,"Brindis por {pr}: todos {x1}. {pr}: {x2}.");
 A('todos',1,"Quienes conocen a {pr} desde el colegio: {x2}.");
-A('prota',1,"{pr}, elige a quien te conoce menos en esta mesa. Esa persona: {x2}.");
+A('todos',1,"{pr} elige a la persona de la mesa que menos sabe de su vida. Esa persona: {x2}.");
 A('regla',1,"{pr} elige guardaespaldas. Cada vez que {pr} tome, su guardaespaldas también.",{dur:12,label:"Guardaespaldas de {pr}",end:"El guardaespaldas de {pr} queda libre."});
 A('regla',1,"Nadie puede decir el nombre de {pr}: desde ahora se le dice «la víctima». Quien se equivoque: {x1}.",{dur:10,label:"Prohibido decir {pr}",end:"Ya se puede decir {pr} otra vez."});
-A('mision',1,"{p}: consigue que {pr} cuente una anécdota vergonzosa sin pedírsela directamente.",{dur:10});
+A('secreta',1,"{p} tiene una misión secreta. Los demás, miren para otro lado.",{h:"Consigue que {pr} cuente una anécdota vergonzosa sin pedírsela directamente.",dur:10});
 
 PK='desp';
 A('prota',1,"{pr}, cuenta cómo conociste a {tpa}. Si alguien conoce otra versión, {x3}.");
@@ -756,7 +788,7 @@ A('despues',1,"{p}: en {lugar}, consigue que un desconocido le dé un consejo ma
 A('despues',1,"{p}: en {lugar}, pide una foto con el guardia, con {pr} al medio.");
 A('despues',1,"{p}: en {lugar}, invítale un trago a {pr}.",{alc:1});
 A('despues',2,"{p}: en {lugar}, consigue que digan el nombre de {pr} por el micrófono.");
-A('mision',1,"{p} y {p2}: logren que {pr} diga «te amo» sin que se dé cuenta del plan.",{dur:10,pair:1});
+A('secreta',1,"{p} tiene una misión secreta. Los demás, miren para otro lado.",{h:"Logra que {pr} diga «te amo» sin que se dé cuenta.",dur:10});
 
 PK='cumple';
 A('prota',1,"{pr}, ¿cuál fue tu mejor cumpleaños y por qué no es este? Responde o {x2}.");
@@ -769,7 +801,7 @@ A('voto',1,"¿Quién se olvidó primero del cumpleaños de {pr}?");
 A('voto',1,"¿Quién le dio el peor regalo a {pr} alguna vez?");
 A('todos',1,"Quienes conocen a {pr} hace más de 10 años: {x2}.");
 A('regla',1,"{pr} es la realeza del cumpleaños. Quien le hable sin decirle «su alteza»: {x1}.",{dur:8,label:"Su alteza {pr}",end:"{pr} vuelve a ser gente normal."});
-A('despues',1,"{p}: en {lugar}, consigue que alguien que no conocen le cante cumpleaños feliz a {pr}.");
+A('despues',1,"{p}: en {lugar}, consigue que un desconocido le cante cumpleaños feliz a {pr}.");
 
 /* ===== AMIGOS ===== */
 PK='chicos';
@@ -778,13 +810,40 @@ A('reto',1,"{p}, celebra un gol imaginario como si fuera la final del mundial. S
 A('voto',1,"¿Quién de la mesa se cree más galán sin serlo?");
 A('voto',1,"¿Quién llora más con el fútbol?");
 A('voto',1,"¿Quién sería el peor marido?");
-A('verdad',1,"{p}, ¿cuánto te demoras en arreglarte de verdad? Responde o {x2}.");
 A('verdad',2,"{p}, ¿cuál fue el peor rechazo que has recibido? Responde o {x3}.");
-A('yonunca',2,"Yo nunca he usado una frase para ligar que vi en internet.");
-A('yonunca',3,"Yo nunca he exagerado una conquista frente a mis amigos.");
+A('yonunca',2,"Yo nunca nunca he usado una frase para ligar que vi en internet.");
+A('yonunca',3,"Yo nunca nunca he exagerado una conquista frente a mis amigos.");
 A('duelo',1,"{p} contra {p2}: gallito en la mesa.",{pen:3});
 A('juego',1,"Alineación: {p} dice un equipo de fútbol y, por turnos, cada uno dice un jugador. Quien se quede en blanco: {x2}.");
-A('todos',1,"Quienes tengan barba: {x1}. Quienes no: {x1} igual.");
+A('todos',1,"Quienes tengan barba o bigote: {x1}.");
+// Nuevas (2026-11-29): Amigos tenía solo 11 cartas propias y se sentía igual que el Clásico
+A('reto',1,"{p}, narra como comentarista de fútbol lo que hace {p2} durante 20 segundos. Si te quedas sin palabras, {x2}.");
+A('reto',1,"{p}, imita a un futbolista exagerando una falta. Si la mesa no te cobra penal, {x2}.");
+A('reto',1,"{p}, muestra tu celebración de gol en cámara lenta. Si la mesa no la aprueba, {x2}.",{m:1});
+A('reto',2,"{p}, lee en voz alta el último mensaje que mandaste al grupo de tus amigos. Si te niegas, {x3}.");
+A('reto',2,"{p}, haz la pose de gimnasio que más usas en las fotos y aguántala 15 segundos. Si te ríes, {x2}.",{m:1});
+A('reto',2,"{p}, canta el himno de tu equipo de fútbol completo. Si no te lo sabes, {x3}.");
+A('reto',3,"{p}, manda un audio al grupo de tu familia diciendo «los quiero mucho, cabros». Si no, {x4}.");
+A('verdad',1,"{p}, ¿cuál es el partido que más te ha dolido perder? Responde o {x2}.");
+A('verdad',1,"{p}, ¿cuál es la excusa más ridícula que has inventado para no ir a un carrete? Responde o {x2}.");
+A('verdad',2,"{p}, ¿qué le has copiado a alguien de esta mesa: una frase, la ropa o el corte de pelo? Responde o {x2}.");
+A('verdad',2,"{p}, ¿cuánto te demoraste de verdad en superar a tu última pareja? Responde o {x3}.");
+A('verdad',3,"{p}, ¿cuál es la peor mentira que dijiste en una primera cita? Responde o {x3}.");
+A('verdad',4,"{p}, ¿cuál es tu peor momento en la cama que tus amigos no conocen? Responde o {x5}.");
+A('yonunca',1,"Yo nunca nunca he fingido saber de fútbol para caerle bien a alguien.");
+A('yonunca',1,"Yo nunca nunca he llorado viendo un partido.");
+A('yonunca',2,"Yo nunca nunca he stalkeado a la nueva pareja de mi ex.");
+A('yonunca',3,"Yo nunca nunca he mentido sobre con cuántas personas he estado.");
+A('voto',1,"¿Quién de la mesa es más probable que se lesione jugando una pichanga?");
+A('voto',1,"¿Quién de la mesa se demora más en contestar en el grupo?");
+A('voto',2,"¿Quién de la mesa sería el primero en volver con su ex?");
+A('voto',2,"¿Quién de la mesa tiene el Spotify más vergonzoso?");
+A('duelo',1,"{p} contra {p2}: por turnos, digan futbolistas que hayan jugado un Mundial. Pierde quien repita o se quede en blanco.");
+A('duelo',1,"{p} contra {p2}: el grito de gol más largo. La mesa elige al ganador.");
+A('juego',1,"Asado: empezando por {p}, por turnos, cada uno dice algo que se lleva a un asado. Quien repita o se demore más de 3 segundos: {x2}.");
+A('regla',1,"Todos cuentan las cosas como relatores de fútbol. Quien se olvide: {x1}.",{dur:8,label:"Modo relator",end:"Se acabó el modo relator."});
+A('mision',1,"{p}: logra que la mesa hable de fútbol durante un minuto sin sacar tú el tema.",{dur:8});
+A('despues',1,"{p}: en {lugar}, convence a alguien de que eres futbolista profesional.");
 
 /* ===== AMIGAS ===== */
 PK='chicas';
@@ -794,12 +853,41 @@ A('voto',1,"¿Quién tiene el peor gusto para elegir pareja?");
 A('voto',1,"¿Quién es la más dramática?");
 A('voto',1,"¿Quién es la mejor detective para stalkear?");
 A('verdad',2,"{p}, ¿alguna vez escribiste un mensaje y lo borraste justo antes de mandarlo? ¿A quién era y qué decía? Responde o {x3}.");
-A('yonunca',1,"Yo nunca le he pedido a una amiga que revise el perfil de alguien antes de una cita.");
-A('yonunca',2,"Yo nunca he usado la ropa de una amiga sin pedírsela.");
-A('yonunca',3,"Yo nunca he tenido un ex que me gustaba más que mi pareja de ese momento.");
+A('verdad',1,"{p}, ¿cuántos looks te probaste antes de venir hoy y por qué ganó este? Responde o {x2}.");
+A('yonunca',1,"Yo nunca nunca le he pedido a una amiga que revise el perfil de alguien antes de una cita.");
+A('yonunca',2,"Yo nunca nunca he usado la ropa de una amiga sin pedírsela.");
+A('yonunca',3,"Yo nunca nunca he tenido un ex que me gustaba más que mi pareja de ese momento.");
 A('juego',1,"Detective: {p} dice el nombre de una persona famosa. {p2} tiene 20 segundos para decir con quién ha salido. Si no sabe: {x2}.");
 A('regla',1,"Todas terminan cada frase con «amiga». Quien se olvide: {x1}.",{dur:6,label:"Decir «amiga»",end:"Ya no hay que decir «amiga»."});
 A('todos',1,"Quienes llevan algo prestado de otra persona de la mesa: {x2}.");
+// Nuevas (2026-11-29): Amigas tenía solo 13 cartas propias y se sentía igual que el Clásico
+A('reto',1,"{p}, graba el audio que le mandarías a tu mejor amiga después de una cita desastrosa. Si te ríes, {x2}.");
+A('reto',1,"{p}, imita a {p2} cuando le escribe alguien que le gusta. Si nadie adivina a quién imitas, {x2}.");
+A('reto',2,"{p}, muestra el último sticker que mandaste. Si te niegas, {x2}.");
+A('reto',2,"{p}, lee en voz alta tus 3 últimas búsquedas en Instagram. Si te niegas, {x3}.");
+A('reto',2,"{p}, deja que {p2} elija tu próxima foto de perfil entre tus últimas 10 fotos. Si no, {x3}.");
+A('reto',3,"{p}, reacciona con un fueguito a la última historia de alguien que te guste. Si no, {x4}.");
+A('verdad',1,"{p}, ¿cuál es el chisme más grande que te contaron este mes? Sin nombres. Responde o {x2}.");
+A('verdad',1,"{p}, ¿qué prenda de alguien de esta mesa te robarías? Responde o {x2}.");
+A('verdad',2,"{p}, ¿alguna vez le dijiste a una amiga que te encantaba algo que en realidad odiabas? ¿Qué era? Responde o {x3}.");
+A('verdad',2,"{p}, ¿cuál es la red flag que más tiempo ignoraste? Responde o {x3}.");
+A('verdad',3,"{p}, ¿cuál es el mensaje más intenso que has mandado a las 3 de la mañana? Responde o {x4}.");
+A('verdad',4,"{p}, ¿qué es lo más atrevido que has hecho en una primera cita? Responde o {x5}.");
+A('yonunca',1,"Yo nunca nunca he sacado captura de una conversación para mandarla al grupo.");
+A('yonunca',1,"Yo nunca nunca me he cambiado de ropa más de tres veces antes de salir.");
+A('yonunca',2,"Yo nunca nunca he revisado las fotos de hace años de la nueva pareja de mi ex.");
+A('yonunca',3,"Yo nunca nunca he tenido un match con alguien que conocía una amiga.");
+A('voto',1,"¿Quién de la mesa manda los audios más largos?");
+A('voto',1,"¿Quién de la mesa se enamora más rápido?");
+A('voto',2,"¿Quién de la mesa tiene más capturas guardadas de conversaciones ajenas?");
+A('voto',2,"¿Quién de la mesa volvería con su ex si le escribiera hoy?");
+A('duelo',1,"{p} contra {p2}: describan el outfit de la otra como críticas de moda. La mesa elige a la ganadora.");
+A('duelo',2,"{p} contra {p2}: muestren su última captura de pantalla. Pierde la más comprometedora.");
+A('juego',1,"Teléfono roto: {p} le susurra una frase a quien tiene a su derecha y así sigue por la mesa. La última persona la dice en voz alta. Si cambió, {p} elige quién toma {x2}.");
+A('regla',1,"Cada vez que alguien nombre a un ex, todas dicen «next». Quien se olvide: {x1}.",{dur:8,label:"Next",end:"Ya no hay que decir «next»."});
+A('mision',1,"{p}: dile un cumplido sincero a cada persona de la mesa.",{dur:8});
+A('todos',1,"Quienes hayan mandado hoy un audio de más de un minuto: {x2}.");
+A('despues',1,"{p}: en {lugar}, consigue que alguien te diga dónde compró lo que lleva puesto.");
 
 /* ===== PAREJAS ===== */
 PK='parejas';
@@ -820,12 +908,12 @@ A('pareja',3,"{p}, dale a {pp} un beso de película de 5 segundos. Si no, {x3}."
 A('pareja',3,"{p}, susúrrale a {pp} lo que harían después de la fiesta. {pp} califica del 1 al 10 en voz alta: menos de 7, {x3}.");
 A('pareja',4,"{p}, describe tu fantasía con {pp}. Si {pp} la veta, {x4}.");
 A('pareja',4,"{p} y {pp}: quítense una prenda cada uno, o {x5} cada uno.");
-A('todos',1,"La pareja que lleva más tiempo junta elige otra pareja: {x2} cada uno.");
+A('todos',1,"La pareja que lleva más tiempo junta elige otra pareja. Esa pareja: {x2} cada uno.");
 A('todos',1,"Las parejas que se conocieron por una app: {x2}.");
 A('voto',1,"¿Qué pareja es más probable que se case en Las Vegas?",{sub:"A la cuenta de tres, todos apuntan a una persona de esa pareja. Esa pareja: {x2}."});
-A('voto',2,"¿Qué pareja es más probable que pelee camino a casa?");
-A('yonunca',3,"Yo nunca lo he hecho con mi pareja en casa de mis papás.");
-A('yonunca',2,"Yo nunca he revisado el celular de mi pareja.");
+A('voto',2,"¿Qué pareja es más probable que pelee camino a casa?",{sub:"A la cuenta de tres, todos apuntan a una persona de esa pareja. Esa pareja: {x3} cada uno."});
+A('yonunca',3,"Yo nunca nunca lo he hecho con mi pareja en casa de mis papás.");
+A('yonunca',2,"Yo nunca nunca he revisado el celular de mi pareja.");
 
 /* ===== HARDCORE ===== */
 PK='hard';
@@ -863,7 +951,7 @@ A('mision',4,"{p}: consigue que alguien de la mesa confiese algo que nunca ha co
 PK='leyenda';
 A('reto',1,"{p}, tienes 30 segundos para convencer a la mesa de que te nombre alma de la fiesta. Si nadie te vota, {x2}.");
 A('reto',2,"{p}, cuenta la mejor previa de tu vida como si fuera el tráiler de una película. Si la mesa no aplaude, {x2}.");
-A('reto',2,"{p}, {p2} te pone un apodo y solo puedes responder a ese nombre hasta la próxima ronda. Si te equivocas, {x2}.");
+A('reto',2,"{p}: {p2} te pone un apodo y solo puedes responder a ese nombre hasta la próxima ronda. Si te equivocas, {x2}.");
 A('reto',3,"{p}, llama a alguien que no ves hace más de un año y dile que te acordaste de esa persona por una canción. Si no te atreves, {x4}.");
 A('verdad',1,"{p}, ¿cuál es la anécdota que siempre cuentas y que la mesa ya se sabe de memoria? Cuéntala en 15 segundos o {x2}.");
 A('verdad',2,"{p}, ¿qué es lo que nadie de esta mesa sabe de ti? Responde o {x3}.");
@@ -921,7 +1009,7 @@ const TH={
 const TYPES={
   reto:{label:'Reto',ic:'bolt',th:'teal'},
   verdad:{label:'Verdad o castigo',ic:'flame',th:'red'},
-  yonunca:{label:'Yo nunca',ic:'smiley',th:'blue',sub:'Quienes sí lo han hecho: {x2}.'},
+  yonunca:{label:'Yo nunca nunca',ic:'smiley',th:'blue',sub:'Quienes sí lo han hecho: {x2}.'},
   todos:{label:'Para todos',ic:'disco',th:'must'},
   voto:{label:'¿Quién es más probable?',ic:'star',th:'blue',sub:'A la cuenta de tres, todos apuntan. Quien tenga más votos: {x3}.'},
   duelo:{label:'Duelo',ic:'trophy',th:'ink'},
@@ -944,6 +1032,7 @@ const TYPES={
 };
 const CAT={reto:'retos',castigo:'retos',verdad:'verdades',yonunca:'yonunca',voto:'votos',duelo:'duelos',juego:'juegos'};
 const PERSONAL=['reto','verdad','castigo','prota','pareja'];
+const TURN_T=['reto','verdad','castigo','prota','pareja','mision','secreta','duelo','despues','bonus'];
 const POW={
   escudo:{ic:'shield',name:'Escudo',desc:'Te salva de un reto o castigo.'},
   rebote:{ic:'rebound',name:'Rebote',desc:'Tu castigo lo paga otra persona al azar.'},
@@ -1308,14 +1397,17 @@ const PACK_IC=['note','disco','star','hearts','ball','crown','flame','mic','cass
 const MINE_MAX_PACKS=20,MINE_MAX_CARDS=100;
 const SPICE_SHORT={1:'Suave',2:'Atrevido',3:'Picante',4:'Sin censura'};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const toTokens=t=>t.replace(/[{}]/g,'').replace(/\[\s*otro jugador\s*\]/gi,'{p2}').replace(/\[\s*jugador\s*\]/gi,'{p}');
+const toTokens=t=>t.replace(/\{[a-z]{1,3}\d*\}/gi,'').replace(/[{}]/g,'') /* borra lo que parece código ({x9}, {pr}); de «{jefe}» deja la palabra */.replace(/\[\s*otro jugador\s*\]/gi,'{p2}').replace(/\[\s*jugador\s*\]/gi,'{p}');
 const toMarks=t=>t.replace(/\{p2\}/g,'[Otro jugador]').replace(/\{p\}/g,'[Jugador]');
 // Texto final de la carta: si no nombra a nadie, va para quien le toca; el castigo lo agrega el juego
 function mineCardTxt(c){
   // Solo quedan {p} y {p2}: cualquier otra llave que hayan escrito se borra
   let t=esc(c.txt.trim()).split(/(\{p2?\})/).map((x,j)=>j%2?x:x.replace(/[{}]/g,'')).join('').replace(/\s+/g,' ').trim();
-  if(c.t!=='voto'&&!/\{p\}/.test(t))t='{p}, '+t.charAt(0).toLowerCase()+t.slice(1);
+  // Sin nombre: va para quien le toca («Cami, ¿a quién…?», en minúscula también después de ¿ o ¡)
+  if(c.t!=='voto'&&!/\{p\}/.test(t))t='{p}, '+t.replace(/^([¿¡]?)(.)/,(m,a,b)=>a+b.toLowerCase());
   if(c.t!=='voto'&&!/[.!?…]$/.test(t))t+='.';
+  // Las votaciones siempre son pregunta, aunque las escriban sin signos
+  if(c.t==='voto'){t=t.replace(/[.!…]+$/,'');if(!/^¿/.test(t))t='¿'+t;if(!/\?$/.test(t))t+='?';}
   const x=`{x${MINE_X[c.l]||2}}`;
   if(c.t==='reto')t+=` Si no, ${x}.`;else if(c.t==='verdad')t+=` Responde o ${x}.`;
   return t;
@@ -1401,7 +1493,7 @@ function cardSheet(P,C){
   const others=S.mine.filter(k=>k!==P);
   openSheet(`<h3>${C?'Editar carta':'Nueva carta'}</h3>
     <span class="label" style="margin-top:8px">Tipo</span><div class="seg" id="edT">${Object.entries(MINE_TYPES).map(([k,n])=>`<button type="button" data-v="${k}">${n}</button>`).join('')}</div>
-    <label class="label" for="edTx">Texto</label><textarea class="edtx" id="edTx" maxlength="180" rows="3">${C?esc(toMarks(C.txt)):''}</textarea>
+    <label class="label" for="edTx">Texto</label><textarea class="edtx" id="edTx" maxlength="180" rows="3">${C?esc(toMarks(C.txt)):''}</textarea><p class="edcnt" id="edCnt"></p>
     <div class="edins"><button type="button" data-ins="[Jugador]">+ Jugador</button><button type="button" data-ins="[Otro jugador]">+ Otro jugador</button></div>
     <p class="help" style="margin-top:8px">[Jugador] y [Otro jugador] se cambian por nombres del grupo. Si no nombran a nadie, la carta va para quien le toca. El castigo lo agrega el juego.</p>
     <span class="label">Picante</span><div class="seg" id="edL">${[1,2,3,4].map(l=>`<button type="button" data-v="${l}">${SPICE_SHORT[l]}<small>${ic(l===4?'flame':'chili').repeat(l===4?1:l)}</small></button>`).join('')}</div>
@@ -1414,6 +1506,8 @@ function cardSheet(P,C){
       b.querySelectorAll('#edT button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===d.t));
       b.querySelectorAll('#edL button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===d.l));
       tx.placeholder=MINE_PH[d.t];
+      // El cuadro crece con el texto (antes los textos largos quedaban escondidos) y un contador muestra cuánto queda
+      tx.style.height='auto';tx.style.height=tx.scrollHeight+'px';b.querySelector('#edCnt').textContent=`${tx.value.length}/180`;
       const t=toTokens(tx.value.trim()||MINE_PH[d.t]);
       prev.innerHTML=minePreview({t:d.t,l:d.l,txt:t});
     };
@@ -1599,7 +1693,9 @@ function openSettings(){
   renderSettings();show('v-settings');
 }
 function nPlayers(){const m=MODES[D.mode];return m.couples?D.couples.filter(c=>c[0].trim()&&c[1].trim()).length*2:D.names.filter(n=>n.trim()).length;}
-const roundLenFor=n=>clamp(n+Math.ceil(n/2),6,18);
+// Cartas por ronda: una por jugador (mínimo 6, máximo 12). Con 8 jugadores y 8 rondas son 64 cartas, cerca de una hora:
+// en la prueba con amigos (2026-11-27) jugadores y medio por ronda (96 cartas) se hizo demasiado largo.
+const roundLenFor=n=>clamp(n,6,12);
 function togEl(s){
   const b=document.createElement('button');b.type='button';b.className='tog';b.setAttribute('role','switch');
   const fixed=fixedOff(s.id);
@@ -1672,7 +1768,8 @@ function renderSettings(){
   const last=inc.pop();
   mo.insertAdjacentHTML('beforeend',`<p class="help" style="margin-top:18px">Este modo incluye ${inc.length?inc.join(', ')+' y '+last:last}.</p>`);
   const n=nPlayers(),cards=CFG.rounds*roundLenFor(n);
-  $('#stSummary').textContent=`${n} jugadores, ${CFG.rounds} rondas: unas ${cards} cartas y cerca de ${Math.round(cards*0.5)} minutos.`;
+  const min=Math.max(5,Math.round(cards/5)*5); // en mesas reales sale cerca de un minuto por carta
+  $('#stSummary').textContent=`${n} jugadores, ${CFG.rounds} rondas: unas ${cards} cartas y cerca de ${min<60?min+' minutos':min===60?'una hora':`${Math.floor(min/60)} h ${min%60?min%60+' min':''}`.trim()}.`;
 }
 $('#stStart').onclick=()=>{
   S.last[D.mode]=Object.assign(S.last[D.mode]||{},{cfg:JSON.parse(JSON.stringify(CFG))});save();
@@ -1680,6 +1777,10 @@ $('#stStart').onclick=()=>{
 };
 
 /* ---------- Partida ---------- */
+// Pantalla siempre encendida. En la app lo hace el código nativo (MainActivity / AppDelegate); en la web, Wake Lock
+let wakeL=null;
+async function wakeOn(){if(NATIVE||!navigator.wakeLock||wakeL)return;try{wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null;});}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G&&!G.finished)wakeOn();});
 let G=null,current=null,lock=false;
 const pl=n=>G.players.find(p=>p.name===n);
 const sortedPlayers=()=>G.players.slice().sort((a,b)=>b.pts-a.pts||a.pen-b.pen);
@@ -1688,7 +1789,7 @@ const lastPlace=()=>{const s=sortedPlayers();return s[s.length-1].name;};
 const maxEff=()=>(G.cfg.max==='prenda'&&G.cfg.spice<3)?'fuerte':G.cfg.max;
 const gm=()=>G.golden?2:1;
 const textOf=c=>[c.txt,c.sub,c.h,c.label,c.end].join(' ');
-const activeQuests=()=>G.events.filter(e=>e.kind==='mision'||e.kind==='secreta').length;
+const activeQuests=k=>G.events.filter(e=>e.kind===k).length;
 function step32(s){s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return [((t^(t>>>14))>>>0)/4294967296,s];}
 function rD(){const [v,s]=step32(G.rs);G.rs=s;return v;}
 function rM(){const [v,s]=step32(G.rm);G.rm=s;return v;}
@@ -1734,13 +1835,13 @@ function startGame(){
   G={mode:D.mode,M:m,cfg,prota,partner,sol:D.sol,partners,
     players:names.map((n,i)=>({name:n,av:avs[i],col:COL[i%COL.length],pts:0,done:0,pen:0,used:0,quests:0,fails:0,streak:0,pw:{escudo:cfg.powers?1:0,rebote:cfg.powers&&lv0>=6?1:0,cambio:0}})),
     round:1,rounds:cfg.rounds,inRound:0,roundLen:roundLenFor(names.length),count:0,used:new Set(),events:[],later:[],
-    lastType:null,turn:0,rs:(Math.random()*2**31)|0,rm:(Math.random()*2**31)|0,reader:0,keepReader:false,hist:[],holder:names[0],golden:false,L:1,force:null,lastWasEvent:false,packs:(lv0>=5?m.pack.concat('leyenda'):m.pack).concat('mine'),full:isPro(),wasLast:new Set(),powersUsed:0,newAch:[],finished:false,
+    lastType:null,turn:0,turn2:Math.floor(names.length/2),turn3:Math.floor(Math.random()*names.length),rs:(Math.random()*2**31)|0,rm:(Math.random()*2**31)|0,reader:0,keepReader:false,hist:[],holder:names[0],golden:false,L:1,force:null,lastWasEvent:false,packs:(lv0>=5?m.pack.concat('leyenda'):m.pack).concat('mine'),full:isPro(),wasLast:new Set(),powersUsed:0,newAch:[],finished:false,
     lv0,xp0:S.xp,achXP:0,ms:0,tLast:0,questsOk:0};
   G.L=curLevel();
   if(m.prota==='desp'){G.protaLabel=G.sol==='soltera'?'Para la novia':'Para el novio';G.protaIc='ring';}
   else if(m.prota==='cumple'){G.protaLabel='Para quien cumple años';G.protaIc='cake';}
   $('#stage').innerHTML='';$('#gScore').hidden=!cfg.score;
-  updLater();show('v-game');
+  updLater();show('v-game');wakeOn();
   if(!S.st.modes.includes(D.mode)){S.st.modes.push(D.mode);save();}
   const passTxt=cfg.phone==='pasar'?' Cada carta dice quién la lee; después, el teléfono pasa a la siguiente persona de la lista.':cfg.phone==='persona'?` Parte leyendo ${names[0]}. Cuando una carta sea para otra persona, el juego avisa y se le pasa el teléfono.`:'';
   const sub=(cfg.score?`Cumplan retos para sumar puntos. Quien gane se corona y quien quede último paga la condena final.${cfg.powers?` Cada jugador parte con un ${pwTag('escudo')}${lv0>=6?` y un ${pwTag('rebote')}`:''}.`:''}`:'Toquen la pantalla para pasar de carta.')+passTxt;
@@ -1759,7 +1860,7 @@ function eligible(c,relax,forceP){
   if(c.so&&!cfg.score) return false;
   if(c.pw&&!cfg.powers) return false;
   if(c.t==='regla'&&(!cfg.rules||G.events.filter(e=>e.kind==='regla').length>=3)) return false;
-  if((c.t==='mision'||c.t==='secreta')&&(!cfg.quests||activeQuests()>=2)) return false;
+  if((c.t==='mision'||c.t==='secreta')&&(!cfg.quests||activeQuests(c.t)>=(c.t==='mision'?2:1))) return false;
   if(c.t==='despues'&&cfg.later==='none') return false;
   if(c.dur&&G.rounds*G.roundLen-G.count-1<c.dur) return false;
   if((c.t==='agua'||c.t==='castigo')&&G.count<6) return false;
@@ -1779,7 +1880,7 @@ function laterPlan(){
 }
 function drawCard(forceP){
   let pool=[],tot=0;const LP=forceP?{boost:1,only:false}:laterPlan();
-  const pass=(relax,only)=>{pool=[];tot=0;for(const c of CARDS){if(only&&c.t!=='despues')continue;if(!eligible(c,relax,forceP))continue;let w=c.t==='despues'?LP.boost:1;if(c.k==='leyenda')w*=1.3;else if(c.k!=='base')w*=(c.t==='prota'?1.1:2.4);if(c.l===G.L)w*=1.6;if(PERSONAL.includes(c.t))w*=1.25;pool.push([c,w]);tot+=w;}};
+  const pass=(relax,only)=>{pool=[];tot=0;for(const c of CARDS){if(only&&c.t!=='despues')continue;if(!eligible(c,relax,forceP))continue;let w=c.t==='despues'?LP.boost:1;if(c.k==='leyenda')w*=1.3;else if(c.k!=='base')w*=(c.t==='prota'?1.1:2.4);if(c.l===G.L)w*=1.6;if(PERSONAL.includes(c.t))w*=1.25;if(c.t==='secreta')w*=3;else if(c.t==='mision')w*=1.6;pool.push([c,w]);tot+=w;}};
   if(LP.only)pass(false,true);
   if(!pool.length)pass(false);
   if(!pool.length){G.used.clear();pass(false);}
@@ -1798,7 +1899,13 @@ function pickNames(c,forceP){
   let p=forceP||null;
   if(!p){
     if(c.t==='prota'&&!/\{p\}/.test(all)) p=G.prota;
-    else{p=P[G.turn%L];G.turn++;if(usesPr&&p===G.prota&&L>1){p=P[G.turn%L];G.turn++;}}
+    else if(!/\{p\}/.test(all)) p=P[0]; // la carta no nombra a nadie: no gasta turno
+    else{
+      // Las cartas que son para alguien (retos, verdades, side quests, misiones...) siguen el orden de la mesa,
+      // así a todos les toca parejo. Las demás que nombran a alguien («empieza {p}») llevan su propio turno.
+      const own=TURN_T.includes(c.t),k=c.t==='despues'?'turn3':own?'turn':'turn2'; // las pruebas para después llevan su propio turno: no se repiten mientras quede alguien sin una
+      p=P[G[k]%L];G[k]++;if(usesPr&&p===G.prota&&L>1){p=P[G[k]%L];G[k]++;}
+    }
   }
   const pp=G.partners[p]||null;
   const ex=new Set([p]);if(usesPr&&G.prota)ex.add(G.prota);if(/\{pp\}/.test(all)&&pp)ex.add(pp);
@@ -1825,10 +1932,13 @@ function fill(str,nm,html=true){
     const f=map[k+d];return f?f():m;
   });
 }
-function give(name,k){const P=pl(name);k=k||pickM(Object.keys(POW));P.pw[k]++;return k;}
+// Máximo 2 comodines de cada tipo por persona: en partidas largas alguien juntaba 4 escudos y se salvaba de todo.
+// Si ya tiene el máximo de todos, suma 1 punto en vez del comodín (devuelve null).
+const PW_MAX=2;
+function give(name,k){const P=pl(name);if(!k||P.pw[k]>=PW_MAX){const opts=Object.keys(POW).filter(q=>P.pw[q]<PW_MAX);if(!opts.length){P.pts+=1;return null;}k=opts.includes(k)?k:pickM(opts);}P.pw[k]++;return k;}
 function didIt(name,base){
   const P=pl(name);P.pts+=base*gm();P.done++;P.streak++;
-  if(G.cfg.powers&&P.streak%3===0){const k=give(name);toast(`${name} gana un ${POW[k].name} por 3 retos seguidos`);}
+  if(G.cfg.powers&&P.streak%3===0){const k=give(name);toast(k?`${name} gana un ${POW[k].name} por 3 retos seguidos`:`${name} suma 1 punto extra por 3 retos seguidos`);}
 }
 function penal(name){const P=pl(name);P.pen++;P.streak=0;}
 
@@ -1866,13 +1976,16 @@ function showCard(card,x,y,forceP){
       c.forWho=target;
       if(sc){
         c.tap=false;
-        const base=card.t==='castigo'?1:card.t==='verdad'?2:(card.l>=3?3:2);
-        const okLabel=card.t==='verdad'?'Respondió':card.t==='castigo'?'Lo cumplió':'Lo hizo';
+        // Las cartas de cumpleaños, despedida y parejas que son preguntas se marcan como verdad: «Respondió», «si responde»
+        const ask=card.t==='verdad'||(['prota','pareja'].includes(card.t)&&/Responde o|Honestidad o|\?/.test(card.txt));
+        const base=card.t==='castigo'?1:ask?2:(card.l>=3?3:2);
+        const okLabel=ask?'Respondió':card.t==='castigo'?'Lo cumplió':'Lo hizo';
         c.actions=[{label:okLabel,fn:(a,b)=>{didIt(target,base);next(a,b);}}];
         if(c.ruleta){c.ruleta=false;c.actions.push({label:'Girar la ruleta',spin:true,fn:()=>penal(target)});}
-        else c.actions.push({label:'Castigo',fn:(a,b)=>{penal(target);next(a,b);}});
+        else if(card.t!=='castigo'||/Si no,/.test(card.txt))c.actions.push({label:'Castigo',fn:(a,b)=>{penal(target);next(a,b);}}); // «El azar eligió a X» ya es el castigo
         if(G.cfg.powers)c.powers={name:target,penK};
-        c.sub=(c.sub?c.sub+' ':'')+`${B(target)} suma ${base*gm()} puntos si ${card.t==='verdad'?'responde':card.t==='castigo'?'lo cumple':'lo hace'}.`;
+        const pts=base*gm();
+        c.sub=(c.sub?c.sub+' ':'')+`${B(target)} suma ${pts} ${pts===1?'punto':'puntos'} si ${ask?'responde':card.t==='castigo'?'lo cumple':'lo hace'}.`;
       }
       break;}
     case 'duelo':
@@ -1907,11 +2020,14 @@ function showCard(card,x,y,forceP){
       G.later.push({html:fill(card.txt,nm),done:false});updLater();
       break;
     case 'bonus':
-      if(card.pw){const k=give(nm.p);c.sub=`Le tocó ${pwTag(k)}: ${POW[k].desc}`;}
-      else if(sc){pl(nm.p).pts+=1;c.sub='Además suma 1 punto.';}
+      if(card.pw){const k=give(nm.p);c.sub=k?`Le tocó ${pwTag(k)}: ${POW[k].desc}`:`Ya tiene todos sus comodines: suma 1 punto.`;}
+      else if(sc){pl(nm.p).pts+=1;c.sub=`${B(nm.p)} además suma 1 punto.`;}
       break;
   }
   if(card.t==='prota'){c.label=G.protaLabel;c.ic=G.protaIc;}
+  // Side quests, duelos, premios y pruebas para después también son «para alguien»: el teléfono pasa a esa persona,
+  // así rota por toda la mesa (en la prueba en el teléfono, sin esto alguien leyó 17 cartas seguidas)
+  if(!c.forWho&&TURN_T.includes(card.t)&&/\{p\}/.test(textOf(card)))c.forWho=nm.p;
   render(c,x,y);
 }
 
@@ -1961,7 +2077,7 @@ const CHAOS=[
   {need:()=>true,run:()=>`Apagón: todos cierran los ojos hasta que ${B(pickD(G.players).name)} diga «luz». Quien los abra antes: ${pen(2)}.`},
   {need:()=>G.cfg.powers&&G.players.length>1,run:()=>{
     const [a,b]=shuffleD(G.players.slice()).slice(0,2);const ks=Object.keys(b.pw).filter(k=>b.pw[k]>0);
-    if(!ks.length){const k=give(a.name);return `Regalo del caos: ${B(a.name)} recibe un ${POW[k].name}.`;}
+    if(!ks.length){const k=give(a.name);return k?`Regalo del caos: ${B(a.name)} recibe un ${POW[k].name}.`:`Regalo del caos: ${B(a.name)} suma 1 punto.`;}
     const k=pickD(ks);b.pw[k]--;a.pw[k]++;return `Robo: ${B(a.name)} le roba un ${POW[k].name} a ${B(b.name)}.`;}},
   {need:()=>G.cfg.score,run:()=>{const L=leader();G.players.forEach(p=>{if(p.name!==L)p.pts+=1;});return `Lluvia de puntos: todos suman 1, menos ${B(L)}.`;}},
   {need:()=>G.cfg.score&&G.mode==='caos'&&G.players.length>1,run:()=>{const s=sortedPlayers(),a=s[0],z=s[s.length-1];[a.pts,z.pts]=[z.pts,a.pts];return `Terremoto: ${B(a.name)} y ${B(z.name)} intercambian sus puntajes.`;}},
@@ -2015,7 +2131,7 @@ function assignReader(c){
     c.reader=G.holder;
   }else{c.reader=G.players[G.reader%L].name;c.nextReader=G.players[(G.reader+1)%L].name;}
 }
-function snap(){return JSON.stringify({players:G.players,events:G.events,later:G.later,used:[...G.used],round:G.round,inRound:G.inRound,count:G.count,lastType:G.lastType,turn:G.turn,golden:G.golden,L:G.L,force:G.force,lastWasEvent:G.lastWasEvent,wasLast:[...G.wasLast],lastHalf:G.lastHalf||null,powersUsed:G.powersUsed,holder:G.holder,reader:G.reader,keepReader:G.keepReader,rs:G.rs,rm:G.rm});}
+function snap(){return JSON.stringify({players:G.players,events:G.events,later:G.later,used:[...G.used],round:G.round,inRound:G.inRound,count:G.count,lastType:G.lastType,turn:G.turn,turn2:G.turn2,turn3:G.turn3,golden:G.golden,L:G.L,force:G.force,lastWasEvent:G.lastWasEvent,wasLast:[...G.wasLast],lastHalf:G.lastHalf||null,powersUsed:G.powersUsed,holder:G.holder,reader:G.reader,keepReader:G.keepReader,rs:G.rs,rm:G.rm});}
 function restore(s){const o=JSON.parse(s);Object.assign(G,o);G.used=new Set(o.used);G.wasLast=new Set(o.wasLast);updLater();}
 function render(c,x,y){
   const T=TYPES[c.type],th=TH[T.th];
@@ -2030,8 +2146,7 @@ function render(c,x,y){
   const len=c.html.replace(/<[^>]+>/g,'').length;
   const avOf=n=>{const P=pl(n);return P?avHTML(P.av,P.col,'mini')+' ':'';};
   let topLine='';
-  if(c.passTo)topLine=`<div class="reader pass">${ic('phone','sm')} Para ${avOf(c.reader)}<b>${esc(c.reader)}</b>: pásenle el teléfono</div>`;
-  else if(c.reader)topLine=`<div class="reader">Lee ${avOf(c.reader)}<b>${esc(c.reader)}</b></div>`;
+  if(c.reader)topLine=`<div class="reader">Lee ${avOf(c.reader)}<b>${esc(c.reader)}</b></div>`;
   layer.innerHTML=`<div class="swbox">${SWIRL}</div><div class="inner">
     ${topLine}
     <div class="card">
@@ -2057,18 +2172,18 @@ function render(c,x,y){
   const mkChoice=(host,text,fn,cls,html)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;if(html)b.innerHTML=html;else b.textContent=text;b.setAttribute('aria-pressed','false');b.onclick=e=>{e.stopPropagation();choose(b,fn);};host.appendChild(b);return b;};
   if(c.ruleta){
     const sb=document.createElement('button');sb.type='button';sb.className='btn';sb.textContent='Girar la ruleta';
-    sb.onclick=e=>{e.stopPropagation();sb.remove();const box=document.createElement('div');box.className='rul';act.before(box);spin(box);};
+    sb.onclick=e=>{e.stopPropagation();sb.remove();const box=document.createElement('div');box.className='rul';act.before(box);fitLayer(layer);spin(box);};
     act.appendChild(sb);
   }
   const spinAction=a=>{
     act.hidden=true;pwr.hidden=true;crow.hidden=true;
-    const box=document.createElement('div');box.className='rul';act.before(box);
+    const box=document.createElement('div');box.className='rul';act.before(box);fitLayer(layer);
     spin(box,()=>{
       a.fn&&a.fn();
       const row=document.createElement('div');row.className='act';
       const nb=document.createElement('button');nb.type='button';nb.className='btn solid';nb.textContent='Siguiente';
       nb.onclick=e=>{e.stopPropagation();const [bx,by]=btnCenter(e);next(bx,by);};
-      row.appendChild(nb);box.after(row);nb.focus();
+      row.appendChild(nb);box.after(row);fitLayer(layer);nb.focus();
     });
   };
   (c.actions||[]).forEach(a=>mkChoice(act,a.label,a.spin?()=>spinAction(a):a.fn,'btn'));
@@ -2082,8 +2197,8 @@ function render(c,x,y){
   }
   if(c.chips){
     const lab=document.createElement('p');lab.className='vlabel';
-    lab.textContent=c.chipMode==='win'?'¿Quién ganó? Suma 2 puntos. Es opcional: si no hay ganador, toquen la pantalla para seguir.':'¿Quién tuvo más votos? Paga el castigo, pero suma 2 puntos. Es opcional: toquen la pantalla para seguir.';
-    const ch=document.createElement('div');ch.className='vchips';
+    lab.textContent=c.chipMode==='win'?'¿Quién ganó? Suma 2 puntos. Si nadie, toquen la pantalla.':'¿Quién tuvo más votos? Paga el castigo y suma 2 puntos. Si hay empate, toquen la pantalla.';
+    const ch=document.createElement('div');ch.className='vchips'+(c.chips.length>6?' many':'');
     c.chips.forEach(n=>{const P0=pl(n);mkChoice(ch,'',(bx,by)=>{const P=pl(n);P.pts+=2*gm();if(c.chipMode==='win')P.done++;else penal(n);next(bx,by);},null,`${avHTML(P0.av,P0.col,'mini')} ${esc(n)}`);});
     act.before(lab);act.before(ch);
   }
@@ -2103,9 +2218,18 @@ function render(c,x,y){
     ok.onclick=e=>{e.stopPropagation();const [bx,by]=btnCenter(e);next(bx,by);};
     act.before(box);act.appendChild(ok);
   }
+  if(c.passTo&&!c.passSeen){
+    const cov=document.createElement('div');cov.className='passcover';
+    const P=pl(c.reader);
+    cov.innerHTML=`<div class="swbox">${SWIRL}</div><div class="pcin">${ic('phone')}<p>Pásenle el teléfono a</p>${P?avHTML(P.av,P.col,'pav'):''}<strong>${esc(c.reader)}</strong>
+      <button type="button" class="btn solid">Soy ${esc(c.reader)}: ver la carta</button></div>`;
+    cov.querySelector('button').onclick=e=>{e.stopPropagation();c.passSeen=true;c.hold=wasHold;cov.remove();};
+    layer.appendChild(cov);
+  }
+  const wasHold=c.hold;if(c.passTo&&!c.passSeen)c.hold=true; // mientras está la pantalla de pase, tocar no salta la carta
   const stage=$('#stage');stage.appendChild(layer);
   $('#v-game').style.setProperty('--gfg',th.fg);
-  current=c;updBar();
+  current=c;updBar();fitLayer(layer);
   G.hist.push({s:snap(),c});if(G.hist.length>80)G.hist.shift();
   $('#gBack').disabled=G.hist.length<2;
   const cleanup=()=>{[...stage.children].slice(0,-1).forEach(n=>n.remove());};
@@ -2141,8 +2265,14 @@ function updBar(){
   fitChips();
 }
 // La carta deja libre el alto que ocupan los chips, para que nunca tapen los botones
-function fitChips(){$('#v-game').style.setProperty('--chipsh',$('#gChips').offsetHeight+'px');}
+function fitChips(){$('#v-game').style.setProperty('--chipsh',$('#gChips').offsetHeight+'px');const l=$('#stage').lastElementChild;if(l)fitLayer(l);}
 addEventListener('resize',()=>{if(G&&!$('#v-game').hidden)fitChips();});
+// Si la carta no cabe en la pantalla, se achica en pasos (texto, márgenes, botones de jugadores) en vez de desplazarse
+function fitLayer(l){
+  if(!l||!l.isConnected)return;
+  l.classList.remove('fit1','fit2','fit3');
+  for(const k of ['fit1','fit2','fit3']){if(l.scrollHeight<=l.clientHeight+1)return;l.classList.add(k);}
+}
 function shortRem(e){const n=Math.max(0,e.due-G.count);return n===0?'última carta':n===1?'1 carta':`${n} cartas`;}
 function remTxt(e){const n=Math.max(0,e.due-G.count);return n===0?'termina con esta carta':n===1?'queda 1 carta':`quedan ${n} cartas`;}
 function updLater(){
@@ -2333,6 +2463,12 @@ function shareText(sc){
   return t;
 }
 function wrapLines(ctx,text,maxW){const words=text.split(' ');const lines=[];let cur='';words.forEach(w=>{const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;});if(cur)lines.push(cur);return lines;}
+// JPG de la imagen para compartir. En Android, canvas.toBlob codifica «en los ratos libres» y tardaba varios
+// segundos (prueba con amigos, 2026-11-27); toDataURL lo hace de inmediato.
+function jpgBlob(cv){
+  try{const b=atob(cv.toDataURL('image/jpeg',.9).split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'image/jpeg'});}
+  catch(e){return null;}
+}
 /* Imagen sin foto del grupo: la de siempre, con el nombre de quien gana, podio y último lugar con su condena */
 async function classicImage(sc){
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
@@ -2366,11 +2502,11 @@ async function classicImage(sc){
       x.fillText(fitText(p.name,w=>F(800,w),40,26,colW),mid,base-h-62);
       x.font=F(600,32);x.fillText(`${p.pts} pts`,mid,base-h-20);
     });
-    const lo=s[s.length-1],y=base+60,bh=G.condena?330:240;
+    const lo=s[s.length-1],y=base+60,bh=330;
     x.fillStyle=INK;box(80,y,920,bh,40);
     x.textAlign='left';x.fillStyle=BUTTER;x.font=F(800,36);x.fillText('ÚLTIMO LUGAR',130,y+76);
     x.fillText(fitText(lo.name.toUpperCase(),DISP,80,44,820),130,y+170);
-    if(G.condena){x.font=F(600,38);const all=wrapLines(x,`Condena: ${G.condena}`,820),cl=all.slice(0,2);if(all.length>2)cl[1]=cl[1].replace(/\s*\S*$/,'')+'…';cl.forEach((l,i)=>x.fillText(l,130,y+236+i*48));}
+    if(G.condena){x.font=F(600,38);const all=wrapLines(x,`Condena: ${G.condena}`,820),cl=all.slice(0,2);if(all.length>2)cl[1]=cl[1].replace(/\s*\S*$/,'')+'…';cl.forEach((l,i)=>x.fillText(l,130,y+236+i*48));}else{x.font=F(600,38);x.fillText('Le toca la condena final.',130,y+236);}
     x.textAlign='center';
   }else{
     x.fillStyle=INK;x.font=DISP(110);['SE TERMINÓ','LA PREVIA'].forEach((l,i)=>x.fillText(l,W/2,620+i*130));
@@ -2379,7 +2515,7 @@ async function classicImage(sc){
   }
   // Premio Pro: marco dorado alrededor de toda la imagen
   if(useGold()){x.lineWidth=28;x.strokeStyle=GOLD(0,0,W,H);x.strokeRect(14,14,W-28,H-28);x.lineWidth=4;x.strokeStyle=INK;x.strokeRect(30,30,W-60,H-60);}
-  return await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+  return jpgBlob(cv);
 }
 /* La imagen se prepara apenas aparece la pantalla final y queda lista; solo se rehace si cambia algo
  que sale en ella (foto, condena o marco dorado). Así, al tocar Compartir ya está hecha. */
@@ -2444,7 +2580,7 @@ async function shareImage(sc){
   }
   // Premio Pro: marco dorado alrededor de toda la imagen
   if(gold){x.lineWidth=36;x.strokeStyle=GOLD(0,0,W,H);x.strokeRect(18,18,W-36,H-36);x.lineWidth=5;x.strokeStyle=INK;x.strokeRect(36,36,W-72,H-72);}
-  return await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+  return jpgBlob(cv);
 }
 function openShare(sc){
   // Un solo botón: comparte la imagen y el texto juntos si el teléfono lo permite; si no, lo que se pueda

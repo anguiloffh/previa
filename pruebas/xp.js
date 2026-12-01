@@ -25,6 +25,7 @@ function jugar(t,mode,rounds,names,cortarEn,cfg){
   for(let i=0;i<3000&&!d.querySelector('#v-game').hidden;i++){
     if(cortarEn&&w.eval('G.count')>=cortarEn){w.eval('finish()');break;}
     const L=[...d.querySelectorAll('#stage .layer')].pop();
+    const pcv=L.querySelector('.passcover button');if(pcv)c(pcv);
     const sig=[...L.querySelectorAll('.act button')].find(b=>b.textContent==='Siguiente');
     if(sig){c(sig);continue;}
     const sb=L.querySelector('.secret-box');

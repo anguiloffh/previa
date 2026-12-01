@@ -102,3 +102,20 @@ Previa no tiene servidores propios. Lo que se declara viene de AdMob (anuncios) 
 - **Can users request that data be deleted?** Yes (por correo a previagame@gmail.com, según la política de privacidad).
 - **Data collection is required** (no se puede desactivar dentro de la app), salvo el consentimiento de anuncios donde aplica.
 - Fotos, nombres de jugadores y cartas propias: **no se recopilan** (se quedan en el teléfono).
+
+## Producción (primera versión: 1.0.6, versionCode 7)
+Archivo: `para-play/previa-1.0.6-v7.aab` (Production → Create new release → Upload).
+
+**Release notes** (español de Latinoamérica, máximo 500 caracteres):
+```
+Primera versión de Previa: el juego de la previa.
+• 8 modos: Clásico, Cumpleaños, Amigos, Amigas, Despedida, Parejas, Hardcore y Caos.
+• Más de 400 cartas: retos, verdades, «Yo nunca nunca», votaciones, duelos y misiones secretas.
+• El teléfono pasa a quien le toca, con la carta tapada hasta que la abre.
+• Podio final e imagen para compartir con la foto del grupo.
+• Modo sin alcohol, y cada castigo se puede cambiar por un reto.
+```
+
+**Countries / regions** (los 17 de Latinoamérica de habla hispana): Argentina, Bolivia, Chile, Colombia, Costa Rica, Ecuador, El Salvador, Guatemala, Honduras, México, Nicaragua, Panamá, Paraguay, Perú, República Dominicana, Uruguay, Venezuela. Sin UE/EEE, Reino Unido, Arabia Saudita, Corea del Sur ni Brasil; EE.UU. espera la versión en inglés.
+
+**License testing:** dejar solo el correo de Allan antes de publicar (los demás de «Equipo Previa» pagarían de verdad).

@@ -79,6 +79,51 @@ In-app purchases (Night Pass: 24 hours, consumable; Annual: auto-renewable subsc
 To unlock Pro without purchasing, tap "Previa Pro" > "Tengo un código" and enter this code: [código de revisores de LEEME.txt]
 ```
 
+### Respuesta al rechazo «Guideline 2.1 - Information Needed» (2026-11-27)
+Apple pidió un video en un iPhone físico con el último iOS y los puntos 2 a 6 en las Notas. No pide cambiar el código: se reenvía la misma build 4.
+
+**Guion del video** (2 a 3 minutos, grabación de pantalla del iPhone):
+1. Antes: actualizar iOS (Ajustes → General → Actualización de software), activar No molestar, borrar Previa y reinstalarla desde TestFlight eligiendo la build **1.0.5 (4)** (se pierde el progreso del iPhone).
+2. Grabar desde que se abre la app: aviso 18+ → «Tengo 18 años o más» → permisos (seguimiento, consentimiento).
+3. Inicio → Clásico → 3 jugadores → ajustes → «Empezar la partida» → 3 o 4 cartas (marcar y confirmar) → botón del trofeo.
+4. Salir al inicio → «Previa Pro» → pantalla de compra con precios → comprar el **Pase de noche** (en TestFlight no se cobra) → «Pro activo». Si después de reinstalar ya aparece Pro activo, mostrar esa pantalla.
+5. Mostrar algo Pro desbloqueado: Hardcore o Despedida, 8 rondas.
+6. Detener. Nunca tocar un anuncio real.
+
+Video: subirlo al Google Drive de previagame@gmail.com con «Cualquier persona con el enlace → Lector» y pegar el enlace en las Notas.
+
+**Notas nuevas** (reemplazan las de arriba; cambiar `[enlace]`, `[versión de iOS]` y el código):
+```
+Previa is a party card game for adults (18+), in Spanish. No account or login is needed.
+
+1. SCREEN RECORDING (iPhone, iOS [versión de iOS]): [enlace]
+It shows: launch and age check, starting and playing a game, the purchase screen, buying the Night Pass and the Pro features it unlocks.
+
+2. PURPOSE AND AUDIENCE
+Previa is for groups of adult friends at a get-together before going out (a birthday, a bachelor party, a night at home). One phone is shared by the whole table: the game deals dares, truths, votes and mini-games, keeps score and shows the winner at the end. It solves "what do we play?" with ready-made cards, 8 themed modes, adjustable intensity and a result image to share. Drinking is never required and never earns points: there is a non-alcohol mode and every penalty can be replaced by a dare.
+
+3. HOW TO USE IT
+- Open the app and tap "Tengo 18 años o más" (I am 18 or older).
+- Choose a mode (Clásico is free), add the players' names, adjust the settings if you want and tap "Empezar la partida".
+- The person holding the phone reads each card, taps the result (done / penalty / joker) and confirms. The trophy button shows the score. At the end there is a podium and an image to share.
+- Paid features: tap "Previa Pro" at the top of the home screen. Night Pass (24 hours, consumable), Annual (auto-renewable subscription) and Lifetime (non-consumable) unlock Previa Pro: more modes and cards, longer games, more players, custom cards and no ads. Terms of Use and Privacy Policy links are at the bottom of the purchase screen. "Restaurar compras" restores purchases.
+- To unlock Pro without purchasing: tap "Previa Pro" > "Tengo un código" and enter this code: [código de revisores de LEEME.txt]
+- Free users can unlock one locked option for a single game by watching a rewarded ad.
+
+4. EXTERNAL SERVICES
+- Apple In-App Purchase (StoreKit), through RevenueCat, to process and validate purchases.
+- Google AdMob for ads (rewarded and between games; never during gameplay; none for Pro users), with Google's consent form and Apple's App Tracking Transparency prompt.
+- A public static file on GitHub Pages (anguiloffh.github.io/previa-legal/codigos.json) with hashed promo codes, read only when a code is used.
+- Privacy policy and support pages on GitHub Pages.
+We have no servers and no user accounts. Player names, custom cards ("Tus cartas") and the optional group photo stay on the device and are never uploaded or shared with other users, so there is no user-generated content visible to others.
+
+5. REGIONAL DIFFERENCES
+None. The app is in Spanish and is offered only in Spanish-speaking Latin American countries. Features and content are the same in every country; only the prices come from the App Store for each region.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Previa is not in a regulated industry and uses no third-party protected content. All cards, artwork and icons are original; the fonts are open source (SIL Open Font License) and bundled in the app.
+```
+
 **Lanzamiento de esta versión:** «Lanzar esta versión manualmente» (así se publica cuando Allan decida, después de la aprobación).
 
 ## Información de la app (Información general)

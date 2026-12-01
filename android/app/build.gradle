@@ -13,8 +13,8 @@ android {
         applicationId "com.previagame.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 6
-        versionName "1.0.5"
+        versionCode 7
+        versionName "1.0.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -33,6 +33,11 @@ android {
         }
     }
     buildTypes {
+        // La versión de prueba se instala como app aparte («Previa (prueba)»), al lado de la de Google Play,
+        // que está firmada con otra llave. Las compras no funcionan en ella (usar el código de revisores).
+        debug {
+            applicationIdSuffix ".prueba"
+        }
         release {
             if (keystorePropsFile.exists()) { signingConfig signingConfigs.release }
             minifyEnabled false
